@@ -1,0 +1,9 @@
+*.retry
+*.log
+*.pem
+*.key
+.env
+__pycache__
+*.pyc
+.vscode
+.idea

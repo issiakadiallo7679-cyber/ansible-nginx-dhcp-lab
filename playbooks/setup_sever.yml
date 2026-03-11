@@ -1,0 +1,34 @@
+- name: "Installer nginx sur le serverweb"
+  hosts: webserver
+  become: yes
+
+  tasks:
+
+   - name: install nginx
+     apt:
+       name: nginx
+       state: present
+       update_cache: yes
+
+- name: "Installation et configuration du serveur dhcp"
+  hosts: dhcpserver
+  become: yes
+
+  tasks:
+
+  - name: install isc-dhcp-server
+    apt:
+      name: isc-dhcp-server
+      state: present
+      update_cache: yes
+
+  - name: deploy dhcp configuration
+    template:
+      src: ../templates/dhcpd.conf.j2
+      dest: /etc/dhcp/dhcpd.conf
+
+  - name: restart dhcp server
+    service:
+      name: isc-dhcp-server
+      state: restarted
+      enabled: yes
